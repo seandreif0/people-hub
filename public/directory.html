@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7fa">
     <title>Directory · S&amp;P People Hub</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23cc0a2f'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/directory.css">
+    <script src="/directory.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body data-page="directory">
@@ -20,16 +23,31 @@
       <section class="page-intro">
         <p class="eyebrow">YOUR COLLEAGUES</p>
         <h1>People directory</h1>
-        <p class="welcome-lede">Find a teammate and see where they work.</p>
+        <p class="welcome-lede">Find a teammate by office, function or skill.</p>
       </section>
       <section class="directory-panel">
         <div class="directory-toolbar">
           <div><h2>Team members</h2><p class="muted">A few people from across the company.</p></div>
-          <label class="search-wrap"><span class="sr-only">Search by name or team</span><span aria-hidden="true">⌕</span><input id="directory-search" type="search" placeholder="Search people or teams"></label>
+          <label class="search-wrap"><span class="sr-only">Search by name, team or skill</span><span aria-hidden="true">⌕</span><input id="directory-search" type="search" placeholder="Search people, teams or skills"></label>
         </div>
-        <div id="directory-list" class="directory-list" aria-live="polite">
+        <div class="directory-filters" role="group" aria-label="Filter people">
+          <div><label for="filter-office">Office</label><select id="filter-office"><option value="">All offices</option></select></div>
+          <div><label for="filter-function">Function</label><select id="filter-function"><option value="">All functions</option></select></div>
+          <div><label for="filter-skill">Skill</label><select id="filter-skill"><option value="">All skills</option></select></div>
+          <button id="clear-filters" class="button" type="button">Clear filters</button>
+        </div>
+        <div class="directory-meta">
+          <p id="directory-count" class="directory-count" aria-live="polite">Loading people…</p>
+          <p>Skills and functions are sample demo data.</p>
+        </div>
+        <div id="directory-list" class="directory-list">
           <p class="muted">Loading people…</p>
         </div>
+      </section>
+      <section class="skills-summary" aria-labelledby="skills-summary-title">
+        <h2 id="skills-summary-title">Team skills</h2>
+        <p class="muted">How many of the people shown have each skill (sample demo data).</p>
+        <ul id="skills-summary-list" class="skills-summary-list"></ul>
       </section>
     </main>
     <footer class="site-footer"><span>S&amp;P People Hub</span><span>Employee self-service · Demo</span></footer>
