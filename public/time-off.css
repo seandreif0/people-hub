@@ -17,3 +17,5 @@
 @media (max-width: 800px) {
   .time-layout .policy-card, .time-layout .form-card { grid-column: auto; grid-row: auto; }
 }
+
+.balance-note, .optional { color: var(--muted); }
