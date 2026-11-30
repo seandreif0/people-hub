@@ -40,19 +40,37 @@ async function loadTimeOff() {
 }
 
 async function loadBenefits() {
-  const benefits = await getJson('/api/benefits');
   const grid = document.querySelector('#benefit-grid');
-  grid.replaceChildren();
+  const status = document.querySelector('#benefit-status');
+  let benefits;
+  try {
+    benefits = await getJson('/api/benefits');
+  } catch (error) {
+    grid.setAttribute('aria-busy', 'false');
+    status.textContent = 'We could not load your benefits. Please try again.';
+    throw error;
+  }
+  const list = makeElement('ul', 'benefit-grid');
+  list.setAttribute('role', 'list');
   benefits.forEach((benefit, index) => {
-    const card = makeElement('article', 'benefit-card');
+    const card = makeElement('li', 'benefit-card');
     const icon = makeElement('span', `card-icon ${['icon-mint', 'icon-lavender', 'icon-peach'][index % 3]}`, ['✳', '↗', '◎'][index % 3]);
     icon.setAttribute('aria-hidden', 'true');
-    card.append(icon, makeElement('h2', '', benefit.title), makeElement('p', 'muted', benefit.description));
-    const action = makeElement('a', 'text-link', `${benefit.action} →`);
+    const title = makeElement('h3', '', benefit.title);
+    title.id = `benefit-title-${index + 1}`;
+    card.append(icon, title, makeElement('p', 'muted', benefit.description));
+    const action = makeElement('a', 'text-link', benefit.action);
     action.href = 'mailto:people@example.com';
+    action.setAttribute('aria-describedby', title.id);
+    const arrow = makeElement('span', '', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    action.append(arrow);
     card.append(action);
-    grid.append(card);
+    list.append(card);
   });
+  grid.replaceChildren(list);
+  grid.setAttribute('aria-busy', 'false');
+  status.textContent = `${benefits.length} benefits loaded.`;
 }
 
 async function loadDirectory() {

@@ -1,0 +1,9 @@
+.eyebrow { text-transform: uppercase; }
+
+ul.benefit-grid { margin: 0; padding: 0; list-style: none; }
+.benefit-card h3 { margin: 17px 0 0; color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.benefit-card .text-link { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a, .button { transition: none; }
+}
