@@ -1,0 +1,36 @@
+// People Hub palette (public/styles.css) and myS&P palette (mysp-demo-app/src/index.css).
+export const hub = {
+  ink: '#202738',
+  muted: '#687286',
+  line: '#e5e9f0',
+  paper: '#ffffff',
+  canvas: '#f5f7fa',
+  navy: '#223150',
+  blue: '#415fcb',
+  blueDark: '#304cae',
+  mint: '#dff4ed',
+  lavender: '#e9e9ff',
+  peach: '#ffebdc',
+  success: '#1f7a55',
+  successBg: '#e5f5ee',
+  error: '#b42318',
+  errorBg: '#fdecea',
+};
+
+export const mysp = {
+  primary: '#0033ff',
+  primaryPressed: '#001466',
+  primaryTint: '#ccd6ff',
+  surfaceTint: '#eef1ff',
+  navy: '#110081',
+  leaf: '#03cc54',
+  body: '#333333',
+  secondary: '#555555',
+  divider: '#d6d6d6',
+  surfaceNeutral: '#f4f4f4',
+  error: '#ba0000',
+  errorBg: '#fbeaea',
+  success: '#00874d',
+  successBg: '#e6f9ef',
+  white: '#ffffff',
+};

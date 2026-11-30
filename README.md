@@ -4,6 +4,10 @@ People Hub is a small, local-only employee self-service demo for the S&P Global 
 
 > Demo prototype only. This was built without engineering review. Consult engineering before deploying to production or sharing it widely.
 
+## iOS app
+
+`ios-app/` is an Expo (React Native + TypeScript) port of this demo and the myS&P portal that runs offline on iOS. See [`ios-app/README.md`](ios-app/README.md) for `npx expo start --ios` and TestFlight builds with EAS.
+
 ## Run locally
 
 Requires Node.js 20 or newer.
