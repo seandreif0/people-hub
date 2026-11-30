@@ -23,8 +23,10 @@
 
   function renderSummary() {
     const start = document.querySelector('#start-date').value;
-    const end = document.querySelector('#end-date').value;
-    const range = formatRange(start, end, currentRegion);
+    const endInput = document.querySelector('#end-date');
+    endInput.min = start;
+    const end = endInput.value;
+    const range = start && end >= start ? formatRange(start, end, currentRegion) : '';
     setText('#request-summary', range ? `Requesting ${range}` : '');
   }
 
