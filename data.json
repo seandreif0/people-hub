@@ -20,6 +20,77 @@
         "name": "Personal day",
         "description": "For personal needs"
       }
+    ],
+    "regions": [
+      {
+        "code": "US",
+        "name": "United States",
+        "dateFormat": "MM/DD/YYYY",
+        "policy": [
+          {
+            "label": "Annual PTO",
+            "value": "20 days"
+          },
+          {
+            "label": "Public holidays",
+            "value": "10 company holidays"
+          },
+          {
+            "label": "Carry over",
+            "value": "Up to 5 days into next year"
+          },
+          {
+            "label": "Notice",
+            "value": "2 weeks for 5+ days away"
+          }
+        ]
+      },
+      {
+        "code": "UK",
+        "name": "United Kingdom",
+        "dateFormat": "DD/MM/YYYY",
+        "policy": [
+          {
+            "label": "Annual leave",
+            "value": "25 days"
+          },
+          {
+            "label": "Public holidays",
+            "value": "8 bank holidays"
+          },
+          {
+            "label": "Carry over",
+            "value": "Up to 5 days, used by 31 March"
+          },
+          {
+            "label": "Notice",
+            "value": "Twice the length of leave requested"
+          }
+        ]
+      },
+      {
+        "code": "IN",
+        "name": "India",
+        "dateFormat": "DD-MM-YYYY",
+        "policy": [
+          {
+            "label": "Earned leave",
+            "value": "18 days"
+          },
+          {
+            "label": "Public holidays",
+            "value": "10 gazetted + 2 restricted"
+          },
+          {
+            "label": "Carry over",
+            "value": "Up to 30 days of earned leave"
+          },
+          {
+            "label": "Notice",
+            "value": "1 week for 3+ days away"
+          }
+        ]
+      }
     ]
   },
   "benefits": [

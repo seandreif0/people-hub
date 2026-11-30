@@ -1,0 +1,22 @@
+.region-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin: -8px 0 24px; padding: 18px 22px; border: 1px solid var(--line); background: var(--paper); }
+.region-field { display: grid; gap: 8px; width: min(320px, 100%); }
+.demo-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px; border: 1px solid var(--ink); color: var(--ink); font-size: 12px; font-weight: 600; }
+.time-side { display: grid; gap: 18px; }
+.policy-card { padding: 25px; border: 1px solid var(--line); background: var(--paper); }
+.policy-card .eyebrow { margin-bottom: 4px; }
+.policy-card h2 { margin-bottom: 14px; }
+.policy-list { display: grid; gap: 10px; margin: 0; }
+.policy-list div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.policy-list dt { color: var(--muted); }
+.policy-list dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+.policy-format { margin: 14px 0 0; font-size: 13px; }
+.policy-format strong { font-variant-numeric: tabular-nums; }
+.policy-note { margin: 12px 0 0; font-size: 12px; }
+.date-summary { margin: 4px 0; padding: 10px 12px; background: var(--grey); color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.balance-note, .optional { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .region-bar { align-items: stretch; flex-direction: column; }
+  .policy-list div { flex-direction: column; gap: 2px; }
+  .policy-list dd { text-align: left; }
+}

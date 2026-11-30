@@ -20,22 +20,26 @@ async function loadTimeOff() {
   for (const type of data.leaveTypes) {
     select.add(new Option(type.name, type.name));
   }
+  const regions = window.TimeOffRegions.initRegions(data.regions);
 
   document.querySelector('#request-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const message = document.querySelector('#request-message');
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const response = await fetch('/api/time-off-requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(formData))
     });
     const result = await response.json();
+    const { code } = regions.currentRegion();
+    const { formatDate } = window.TimeOffRegions;
     message.textContent = response.ok
-      ? `Request ${result.id} submitted for review.`
+      ? `Request ${result.id} submitted for review (${formatDate(result.startDate, code)} to ${formatDate(result.endDate, code)}).`
       : result.error;
     message.className = `form-message${response.ok ? ' success' : ' error'}`;
-    if (response.ok) event.currentTarget.reset();
+    if (response.ok) form.reset();
   });
 }
 
