@@ -1,0 +1,7 @@
+.skip-link { position: absolute; top: 8px; left: 8px; z-index: 10; padding: 10px 16px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+
+.eyebrow { text-transform: uppercase; }
+ul.benefit-grid { margin: 0; padding: 0; list-style: none; }
+.benefit-card h3 { margin: 17px 0 0; color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }

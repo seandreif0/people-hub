@@ -12,5 +12,9 @@
   },
   "dependencies": {
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1"
   }
 }
