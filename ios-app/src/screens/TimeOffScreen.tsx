@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 import { Button, Card, ChipSelect, Eyebrow, FieldLabel, Muted, Screen, Title, styles as ui } from '../components/ui';
 import { data } from '../shared/data';
 import { loadRequests, saveRequests } from '../timeOff/storage';
@@ -17,6 +17,16 @@ export default function TimeOffScreen() {
   const [note, setNote] = useState('');
   const [message, setMessage] = useState<Message>(null);
   const [requests, setRequests] = useState<TimeOffRequest[]>([]);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const noteRef = useRef<TextInputInstance>(null);
+
+  // Multiline input grows below the keyboard; pin it near the top of the visible area instead.
+  const revealNote = () => {
+    const scroll = scrollRef.current;
+    const content = scroll?.getInnerViewRef();
+    if (!scroll || !content || !noteRef.current?.isFocused()) return;
+    noteRef.current.measureLayout(content, (_x, y) => scroll.scrollTo({ y: Math.max(0, y - 48), animated: true }));
+  };
 
   useEffect(() => {
     loadRequests().then(setRequests).catch(() => setRequests([]));
@@ -48,7 +58,7 @@ export default function TimeOffScreen() {
   const selected = data.timeOff.leaveTypes.find((t) => t.name === leaveType);
 
   return (
-    <Screen>
+    <Screen scrollRef={scrollRef}>
       <View>
         <Eyebrow>TIME AWAY</Eyebrow>
         <Text style={styles.heading}>Make room for life.</Text>
@@ -116,7 +126,10 @@ export default function TimeOffScreen() {
           Note <Text style={styles.optional}>(optional)</Text>
         </FieldLabel>
         <TextInput
+          ref={noteRef}
           accessibilityLabel="Note"
+          onFocus={() => setTimeout(revealNote, 350)}
+          onContentSizeChange={revealNote}
           style={[ui.input, styles.note]}
           placeholder="Add a little context for your manager"
           placeholderTextColor="#9aa3b2"

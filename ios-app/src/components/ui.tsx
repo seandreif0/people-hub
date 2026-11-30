@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -7,13 +7,23 @@ import {
   View,
   type StyleProp,
   type TextStyle,
+  type ScrollViewInstance,
   type ViewStyle,
 } from 'react-native';
 import { hub, mysp } from '../theme';
 
-export function Screen({ children, background = hub.canvas }: { children: ReactNode; background?: string }) {
+export function Screen({
+  children,
+  background = hub.canvas,
+  scrollRef,
+}: {
+  children: ReactNode;
+  background?: string;
+  scrollRef?: Ref<ScrollViewInstance>;
+}) {
   return (
     <ScrollView
+      ref={scrollRef}
       style={{ backgroundColor: background }}
       contentContainerStyle={styles.screen}
       contentInsetAdjustmentBehavior="automatic"
