@@ -1,7 +1,7 @@
 .directory-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; padding: 0 24px 18px; }
 .directory-filters label { display: grid; flex: 1 1 170px; gap: 6px; font-size: 12px; font-weight: 600; }
 .directory-filters select { padding: 8px 10px; }
-.clear-filters { min-height: 37px; padding: 0 14px; border: 1px solid #bdbdbd; background: #fff; color: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer; }
+.clear-filters { height: 35px; padding: 0 14px; border: 1px solid #bdbdbd; background: #fff; color: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer; }
 .clear-filters:hover:not(:disabled) { border-color: var(--ink); }
 .clear-filters:disabled { color: #8a8a8a; cursor: default; }
 
