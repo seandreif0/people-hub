@@ -73,7 +73,7 @@ test('Directory page ships the filters, skills summary and its own assets', asyn
     assert.match(html, new RegExp(`id="${id}"`), `missing #${id}`);
   }
   for (const id of ['filter-office', 'filter-function', 'filter-skill']) {
-    assert.match(html, new RegExp(`<label for="${id}">`), `#${id} needs a label`);
+    assert.match(html, new RegExp(`<label>[A-Za-z]+<select id="${id}"`), `#${id} needs a label`);
   }
   assert.ok(html.indexOf('/directory-filters.js') < html.indexOf('/app.js'), 'filters script loads before app.js');
 
