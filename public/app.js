@@ -57,34 +57,7 @@ async function loadBenefits() {
 
 async function loadDirectory() {
   const people = await getJson('/api/directory');
-  const list = document.querySelector('#directory-list');
-  const search = document.querySelector('#directory-search');
-
-  function renderPeople() {
-    const query = search.value.trim().toLowerCase();
-    const matches = people.filter((person) => `${person.name} ${person.role} ${person.department} ${person.location}`.toLowerCase().includes(query));
-    list.replaceChildren();
-    if (!matches.length) {
-      list.append(makeElement('p', 'muted empty-state', 'No people match that search.'));
-      return;
-    }
-    matches.forEach((person) => {
-      const row = makeElement('article', 'person-row');
-      const initials = person.name.split(' ').map((part) => part[0]).join('');
-      const avatar = makeElement('span', 'avatar person-avatar', initials);
-      const details = makeElement('div', 'person-details');
-      details.append(makeElement('h3', '', person.name), makeElement('p', 'muted', person.role));
-      const team = makeElement('span', 'person-team', person.department);
-      const location = makeElement('span', 'person-location', person.location);
-      const email = makeElement('a', 'person-email', person.email);
-      email.href = `mailto:${person.email}`;
-      row.append(avatar, details, team, location, email);
-      list.append(row);
-    });
-  }
-
-  search.addEventListener('input', renderPeople);
-  renderPeople();
+  window.PeopleDirectory.initDirectoryPage(document, people);
 }
 
 const page = document.body.dataset.page;
