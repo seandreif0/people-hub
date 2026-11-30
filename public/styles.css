@@ -223,6 +223,10 @@ input, select, textarea, .search-wrap { border-color: #bdbdbd; border-radius: 0;
 input:focus, select:focus, textarea:focus, .search-wrap:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .search-wrap input:focus { box-shadow: none; }
 
+:root { --focus-ring: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.main-nav a:focus-visible { outline-offset: -2px; }
+
 .site-footer { width: 100%; margin-top: 24px; padding: 22px var(--gutter); border: 0; background: var(--ink); color: #bdbdbd; font-size: 12px; }
 
 @media (max-width: 800px) {
