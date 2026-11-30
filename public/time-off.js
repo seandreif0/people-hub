@@ -6,7 +6,7 @@
   const DATE_FORMATTERS = {
     US: formatUsDate,
     UK: formatUkDate,
-    IN: formatUsDate
+    IN: formatIndiaDate
   };
 
   function parseIsoDate(value) {
