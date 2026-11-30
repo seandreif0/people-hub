@@ -18,6 +18,8 @@ export function Screen({ children, background = hub.canvas }: { children: ReactN
       contentContainerStyle={styles.screen}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
+      automaticallyAdjustKeyboardInsets
     >
       {children}
     </ScrollView>
