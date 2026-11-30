@@ -45,6 +45,7 @@ async function loadBenefits() {
   try {
     const benefits = await getJson('/api/benefits');
     const list = makeElement('ul', 'benefit-grid');
+    list.setAttribute('role', 'list');
     benefits.forEach((benefit, index) => {
       const card = makeElement('li', 'benefit-card');
       const icon = makeElement('span', `card-icon ${['icon-mint', 'icon-lavender', 'icon-peach'][index % 3]}`, ['✳', '↗', '◎'][index % 3]);
