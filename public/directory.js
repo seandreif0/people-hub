@@ -42,6 +42,7 @@
     for (const [name] of FILTERS) filters[name].addEventListener('change', update);
     clearButton.addEventListener('click', () => {
       for (const [name] of FILTERS) filters[name].value = '';
+      update();
     });
     update();
   }
