@@ -45,28 +45,52 @@
       "role": "People Operations Partner",
       "department": "People & Culture",
       "location": "New York, NY",
-      "email": "seth.fox@example.com"
+      "email": "seth.fox@example.com",
+      "function": "People Operations",
+      "skills": [
+        "Workforce planning",
+        "Employee relations",
+        "Data analysis"
+      ]
     },
     {
       "name": "Jordan Lee",
       "role": "Product Designer",
       "department": "Digital Workplace",
       "location": "Chicago, IL",
-      "email": "jordan.lee@example.com"
+      "email": "jordan.lee@example.com",
+      "function": "Design",
+      "skills": [
+        "UX research",
+        "Prototyping",
+        "Accessibility"
+      ]
     },
     {
       "name": "Taylor Reed",
       "role": "Benefits Specialist",
       "department": "People & Culture",
       "location": "Boston, MA",
-      "email": "taylor.reed@example.com"
+      "email": "taylor.reed@example.com",
+      "function": "People Operations",
+      "skills": [
+        "Benefits administration",
+        "Employee relations",
+        "Data analysis"
+      ]
     },
     {
       "name": "Casey Patel",
       "role": "Engineering Manager",
       "department": "Employee Platforms",
       "location": "Austin, TX",
-      "email": "casey.patel@example.com"
+      "email": "casey.patel@example.com",
+      "function": "Engineering",
+      "skills": [
+        "Cloud architecture",
+        "Team leadership",
+        "Accessibility"
+      ]
     }
   ]
 }
