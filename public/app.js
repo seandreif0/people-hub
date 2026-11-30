@@ -56,8 +56,13 @@ async function loadBenefits() {
 }
 
 async function loadDirectory() {
-  const people = await getJson('/api/directory');
-  window.PeopleDirectory.initDirectoryPage(document, people);
+  try {
+    const people = await getJson('/api/directory');
+    window.PeopleDirectory.initDirectoryPage(document, people);
+  } catch (error) {
+    document.querySelector('#directory-count').textContent = 'We could not load people.';
+    throw error;
+  }
 }
 
 const page = document.body.dataset.page;
