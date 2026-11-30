@@ -1,3 +1,19 @@
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+.skip-link:focus-visible { outline-color: #fff; outline-offset: -6px; }
+main:focus { outline: none; }
+
 .eyebrow { text-transform: uppercase; }
 
 ul.benefit-grid { margin: 0; padding: 0; list-style: none; }
